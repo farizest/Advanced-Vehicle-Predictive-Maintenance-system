@@ -185,7 +185,7 @@ def get_features() -> list[str]:
 
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request) -> Any:
-    return templates.TemplateResponse("index.html", {"request": request, "title": "AutoDoc: Live Telemetry"})
+    return templates.TemplateResponse(request=request, name="index.html", context={"request": request, "title": "AutoDoc: Live Telemetry"})
 
 @app.get("/predict/live", response_model=PredictResponse)
 def predict_live(
