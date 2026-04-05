@@ -59,9 +59,9 @@ class ChatRequest(BaseModel):
 
 
 def _status_from_prediction(prediction_km: float) -> Literal["HEALTHY", "WARNING", "CRITICAL"]:
-    if prediction_km > 75:
+    if prediction_km > 75 * 100:
         return "HEALTHY"
-    if prediction_km > 30:
+    if prediction_km > 30 * 100:
         return "WARNING"
     return "CRITICAL"
 
@@ -207,7 +207,7 @@ def predict_live(
             scenario = {"unit": int(unit), "cycle": int(cycle)}
 
         X = _sequence_for_unit_cycle(test_df, int(unit), int(cycle))
-        prediction = float(model.predict(X, verbose=0).flatten()[0])
+        prediction = float(model.predict(X, verbose=0).flatten()[0]) * 100
         sensors_arr = X[0, -1, :]
         sensors = {FEATURE_COLS[i]: float(sensors_arr[i]) for i in range(len(FEATURE_COLS))}
         status = _status_from_prediction(prediction)
@@ -233,7 +233,7 @@ def predict_manual(payload: ManualPredictRequest) -> PredictResponse:
             idx = FEATURE_COLS.index(sensor_name)
             X[0, -1, idx] = float(val)
 
-    prediction = float(model.predict(X, verbose=0).flatten()[0])
+    prediction = float(model.predict(X, verbose=0).flatten()[0]) * 100
     sensors_arr = X[0, -1, :]
     sensors = {FEATURE_COLS[i]: float(sensors_arr[i]) for i in range(len(FEATURE_COLS))}
     status = _status_from_prediction(prediction)
@@ -249,9 +249,9 @@ def diagnose(payload: DiagnoseRequest) -> dict[str, str]:
 
     status_context = (
         "CRITICAL: Engine breakdown imminent."
-        if payload.prediction_km < 30
+        if payload.prediction_km < 30 * 100
         else "WARNING: Maintenance advised soon."
-        if payload.prediction_km < 75
+        if payload.prediction_km < 75 * 100
         else "HEALTHY: Engine operating normally."
     )
     sensors_fmt = {k: f"{float(v):.2f}" for k, v in payload.sensors.items()}

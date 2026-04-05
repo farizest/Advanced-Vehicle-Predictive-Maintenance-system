@@ -6,7 +6,7 @@
   <title>{{ title }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/styles.css?v=4"/>
+  <link rel="stylesheet" href="/static/styles.css?v=5"/>
 </head>
 <body>
   <div class="wrap">
@@ -22,37 +22,41 @@
     </div>
 
     <div class="grid">
-      <!-- Status Card -->
-      <div class="card fade-in">
-        <div class="row space">
-          <div>
-            <div class="small">Prediction</div>
-            <div class="metric"><div class="v" id="pred">—</div><div class="small">kms RUL</div></div>
+      <div class="col-flex">
+        <!-- Status Card -->
+        <div class="card fade-in">
+          <div class="row space">
+            <div>
+              <div class="small">Prediction</div>
+              <div class="metric"><div class="v" id="pred">—</div><div class="small">kms RUL</div></div>
+            </div>
+            <div class="pill" id="status">—</div>
           </div>
-          <div class="pill" id="status">—</div>
+          <hr class="hr"/>
+          <div class="row info-row">
+            <div class="small" id="scenario">Waiting for test run...</div>
+          </div>
         </div>
-        <hr class="hr"/>
-        <div class="row info-row">
-          <div class="small" id="scenario">Waiting for test run...</div>
+
+        <!-- XAI Card -->
+        <div class="card fade-in" style="animation-delay: 0.2s;">
+          <div class="cardTitle">Detailed Sensor Analysis (XAI)</div>
+          <div class="small">Identifies the components contributing most to the failure risk.</div>
+          <div class="tableWrap">
+            <table>
+              <thead><tr><th>Component</th><th>Value</th><th>Health impact</th></tr></thead>
+              <tbody id="xaiBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <!-- Diagnosis Card -->
-      <div class="card fade-in" style="animation-delay: 0.1s;">
-        <div class="cardTitle">AI Mechanic’s Diagnosis</div>
-        <div class="small">Powered by Gemini</div>
-        <div id="diag" class="diag">Run a prediction to generate a diagnosis.</div>
-      </div>
-
-      <!-- XAI Card -->
-      <div class="card fade-in" style="animation-delay: 0.2s;">
-        <div class="cardTitle">Detailed Sensor Analysis (XAI)</div>
-        <div class="small">Identifies the components contributing most to the failure risk.</div>
-        <div class="tableWrap">
-          <table>
-            <thead><tr><th>Component</th><th>Value</th><th>Health impact</th></tr></thead>
-            <tbody id="xaiBody"></tbody>
-          </table>
+      <div class="col-flex">
+        <!-- Diagnosis Card -->
+        <div class="card fade-in" style="animation-delay: 0.1s;">
+          <div class="cardTitle">AI Mechanic’s Diagnosis</div>
+          <div class="small">Powered by Gemini</div>
+          <div id="diag" class="diag">Run a prediction to generate a diagnosis.</div>
         </div>
       </div>
 
@@ -109,6 +113,6 @@
     </button>
   </div>
 
-  <script src="/static/app.js?v=4"></script>
+  <script src="/static/app.js?v=7"></script>
 </body>
 </html>

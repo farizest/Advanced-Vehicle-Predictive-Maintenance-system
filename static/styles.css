@@ -57,6 +57,12 @@ body {
   align-items: start;
 }
 
+.col-flex {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 @media (min-width: 920px) {
   .grid {
     grid-template-columns: 1fr 1fr;

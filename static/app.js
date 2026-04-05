@@ -146,7 +146,25 @@ async function handlePredictionResult(res, scenarioText) {
   }
 
   last = await res.json();
-  document.getElementById("pred").textContent = Number(last.prediction_km).toFixed(0);
+  const pred = Number(last.prediction_km);
+  const minRange = Math.round((pred * 0.95) / 100) * 100;
+  const maxRange = Math.round((pred * 1.05) / 100) * 100;
+  document.getElementById("pred").textContent = `${minRange.toLocaleString()} - ${maxRange.toLocaleString()}`;
+  
+  if (last.sensors) {
+    Object.entries(last.sensors).forEach(([f, val]) => {
+      const slider = document.getElementById(`slider_${f}`);
+      const num = document.getElementById(`num_${f}`);
+      const text = document.getElementById(`val_${f}`);
+      if (slider && num && text) {
+        const fixedVal = Number(val).toFixed(2);
+        slider.value = fixedVal;
+        num.value = fixedVal;
+        text.textContent = fixedVal;
+      }
+    });
+  }
+
   setStatus(last.status);
   renderXai(last.xai);
   document.getElementById("scenario").textContent = scenarioText || (last.scenario ? `Scenario: unit=${last.scenario.unit}, cycle=${last.scenario.cycle}` : "");

@@ -70,8 +70,10 @@ def main():
     
     if args.mode in ["app", "all"]:
         import uvicorn
-        print(">>> Launching FastAPI Web App on http://127.0.0.1:8000 ...")
-        uvicorn.run("fastapi_app:app", host="127.0.0.1", port=8000, reload=True)
+        import os
+        port = int(os.environ.get("PORT", 8000))
+        print(f">>> Launching FastAPI Web App on http://0.0.0.0:{port} ...")
+        uvicorn.run("fastapi_app:app", host="0.0.0.0", port=port)
 
 if __name__ == "__main__":
     main()
